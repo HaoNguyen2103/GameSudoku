@@ -11,7 +11,7 @@ class Program
             Console.WriteLine("2. Trung Bình");
             Console.WriteLine("3. Khó");
             int Level = 1;
-            int removeCount = 50;
+            int removeCount = 40;
             try
             {
                 Level = Convert.ToInt32(Console.ReadLine());
