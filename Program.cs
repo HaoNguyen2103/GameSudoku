@@ -28,14 +28,14 @@ class Program
                         break;
                     default:
                         Console.WriteLine("Lua chon khong hop le");
-                        removeCount = 50;
+                        removeCount = 40;
                         break;
                 }
             }
             catch (FormatException)
             {
                 Console.WriteLine("Lua chon khong hop le");
-                removeCount = 50;
+                removeCount = 40;
             }
         
     
