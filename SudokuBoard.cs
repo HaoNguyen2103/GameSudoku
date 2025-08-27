@@ -24,15 +24,43 @@ class SudokuBoard : Game
     }
     public void Shuffle()
     {
-        var board1 = Enumerable.Range(1, 9).OrderBy(x => rand.Next()).ToArray();
-        for (int row = 0; row < 9; row++)
-            for (int col = 0; col < 9; col++)
-                Board[row, col] = board1[Board[row, col] - 1];
+    for (int group = 0; group < 3; group++)
+    {
+        int baseRow = group * 3;
+        int row1 = baseRow + rand.Next(0, 3);
+        int row2 = baseRow + rand.Next(0, 3);
 
-        for (int row = 0; row < 9; row++)
+        if (row1 != row2)
+        {
             for (int col = 0; col < 9; col++)
-                Solution[row, col] = board1[Solution[row, col] - 1];
+            {
+                int temp = Solution[row1, col];
+                Solution[row1, col] = Solution[row2, col];
+                Solution[row2, col] = temp;
+            }
+        }
     }
+
+    for (int group = 0; group < 3; group++)
+    {
+        int baseCol = group * 3;
+        int col1 = baseCol + rand.Next(0, 3);
+        int col2 = baseCol + rand.Next(0, 3);
+
+        if (col1 != col2)
+        {
+            for (int row = 0; row < 9; row++)
+            {
+                int temp = Solution[row, col1];
+                Solution[row, col1] = Solution[row, col2];
+                Solution[row, col2] = temp;
+            }
+        }
+    }
+
+    Board = (int[,])Solution.Clone();
+    }
+
     public void RemoveNumbers(int count)
     {
         int removed = 0;
@@ -47,12 +75,54 @@ class SudokuBoard : Game
             }
         }
     }
+    public void PrintBoard()
+    {
+        for (int i = 0; i < 9; i++)
+        {
+            if (i % 3 == 0 && i != 0)
+                Console.WriteLine("------+-------+------");
+            for (int j = 0; j < 9; j++)
+            {
+                {
+                    if (j % 3 == 0 && j != 0)
+
+                        Console.Write("| ");
+                    Console.Write(Board[i, j] == 0 ? ". " : Board[i, j] + " ");
+                }
+            }
+            Console.WriteLine();
+        }
+    }
+    public bool CheckBoard(int row, int col, int num)
+    {
+        if (num < 1 || num > 9) return false;
+        if (Board[row, col] != 0) return false;
+
+        for (int i = 0; i < 9; i++)
+            if (Board[row, i] == num || Board[i, col] == num)
+                return false;
+
+        int startRow = row / 3 * 3;
+        int startCol = col / 3 * 3;
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                if (Board[startRow + i, startCol + j] == num)
+                    return false;
+        return true;
+    }
+    public bool CheckCompleted()
+    {
+        for (int i = 0; i < 9; i++)
+            for (int j = 0; j < 9; j++)
+                if (Board[i, j] == 0)
+                    return false;
+        return true;
+    }
     public override void Start(int removeCount)
     {
-        PlayCount++;
+        base.Start(removeCount);
         Shuffle();
         RemoveNumbers(removeCount);
-        IsCompleted = false;
     }
     public override void Play()
     {
@@ -81,62 +151,24 @@ class SudokuBoard : Game
                         Console.Clear();
                         PrintBoard();
                         Console.WriteLine("Chúc mừng! Bạn đã hoàn thành Sudoku!");
+                        End();
                     }
                 }
                 else
                 {
+                    PlayCount++;
                     Console.WriteLine("Số không hợp lệ! Nhấn Enter để tiếp tục...");
                     Console.ReadLine();
                 }
             }
             catch (FormatException)
             {
+                PlayCount++;
                 Console.WriteLine("Dữ liệu nhập không hợp lệ! Nhấn Enter để thử lại...");
                 Console.ReadLine();
             }
         }
     }
-    public bool CheckBoard(int row, int col, int num)
-    {
-        if (num < 1 || num > 9) return false;
-        if (Board[row, col] != 0) return false;
-        for (int i = 0; i < 9; i++)
-
-            if (Board[row, i] == num || Board[i, col] == num)
-                return false;
-
-        int startRow = row / 3 * 3;
-        int startCol = col / 3 * 3;
-        for (int i = 0; i < 3; i++)
-            for (int j = 0; j < 3; j++)
-                if (Board[startRow + i, startCol + j] == num)
-                    return false;
-        return true;
-    }
-    public bool CheckCompleted()
-    {
-        for (int i = 0; i < 9; i++)
-            for (int j = 0; j < 9; j++)
-                if (Board[i, j] == 0)
-                    return false;
-        return true;
-    }
-    public void PrintBoard()
-    {
-        for (int i = 0; i < 9; i++)
-        {
-            if (i % 3 == 0 && i != 0)
-                Console.WriteLine("------+-------+------");
-            for (int j = 0; j < 9; j++)
-            {
-                {
-                    if (j % 3 == 0 && j != 0)
-
-                        Console.Write("| ");
-                    Console.Write(Board[i, j] == 0 ? ". " : Board[i, j] + " ");
-                }
-            }
-            Console.WriteLine();
-        }
-    }
+    
+    
 }
