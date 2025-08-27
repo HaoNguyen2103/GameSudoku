@@ -93,38 +93,14 @@ class SudokuBoard : Game
             Console.WriteLine();
         }
     }
-    public bool CheckBoard(int row, int col, int num)
-    {
-        if (num < 1 || num > 9) return false;
-        if (Board[row, col] != 0) return false;
-
-        for (int i = 0; i < 9; i++)
-            if (Board[row, i] == num || Board[i, col] == num)
-                return false;
-
-        int startRow = row / 3 * 3;
-        int startCol = col / 3 * 3;
-        for (int i = 0; i < 3; i++)
-            for (int j = 0; j < 3; j++)
-                if (Board[startRow + i, startCol + j] == num)
-                    return false;
-        return true;
-    }
-    public bool CheckCompleted()
-    {
-        for (int i = 0; i < 9; i++)
-            for (int j = 0; j < 9; j++)
-                if (Board[i, j] == 0)
-                    return false;
-        return true;
-    }
-    public override void Start(int removeCount)
+     public override void Start(int removeCount)
     {
         base.Start(removeCount);
         Shuffle();
         RemoveNumbers(removeCount);
     }
-    public override void Play()
+
+        public override void Play()
     {
         while (!IsCompleted)
         {
@@ -169,6 +145,31 @@ class SudokuBoard : Game
             }
         }
     }
-    
+    public bool CheckBoard(int row, int col, int num)
+    {
+        if (num < 1 || num > 9) return false;
+        if (Board[row, col] != 0) return false;
+
+        for (int i = 0; i < 9; i++)
+            if (Board[row, i] == num || Board[i, col] == num)
+                return false;
+
+        int startRow = row / 3 * 3;
+        int startCol = col / 3 * 3;
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                if (Board[startRow + i, startCol + j] == num)
+                    return false;
+        return true;
+    }
+    public bool CheckCompleted()
+    {
+        for (int i = 0; i < 9; i++)
+            for (int j = 0; j < 9; j++)
+                if (Board[i, j] == 0)
+                    return false;
+        return true;
+    }
+   
     
 }
