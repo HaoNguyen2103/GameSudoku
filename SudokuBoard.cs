@@ -170,6 +170,4 @@ class SudokuBoard : Game
                     return false;
         return true;
     }
-   
-    
 }
